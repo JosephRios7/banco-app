@@ -14,4 +14,7 @@ public interface CuentaRepository extends JpaRepository<Cuenta, Long> {
 
     // SELECT * FROM cuentas WHERE titular = ? AND saldo > ?
     List<Cuenta> findByTitularAndSaldoGreaterThan(String titular, Double monto);
+
+    // SELECT * FROM cuentas WHERE titular LIKE %?%
+    List<Cuenta> findByTitularContainingIgnoreCase(String texto);
 }

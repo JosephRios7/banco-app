@@ -33,6 +33,23 @@ public class CuentaService {
                 .toList();
     }
 
+    public List<CuentaResponseDTO> buscarPorTitular(String titular) {
+        return repo.findByTitular(titular).stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
+    public List<CuentaResponseDTO> buscarPorSaldoMayorA(Double monto) {
+        return repo.findBySaldoGreaterThan(monto).stream()
+                .map(this::toDTO)
+                .toList();
+    }
+
+    public List<CuentaResponseDTO> buscarPorNombre(String texto) {
+        return repo.findByTitularContainingIgnoreCase(texto).stream()
+                .map(this::toDTO)
+                .toList();
+    }
     public CuentaResponseDTO crear(CuentaRequestDTO request){
         Cuenta cuenta = new Cuenta();
         cuenta.setTitular(request.getTitular());

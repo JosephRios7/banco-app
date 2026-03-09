@@ -24,6 +24,27 @@ public class CuentaController {
         return ResponseEntity.ok(service.listarTodas()); // 200 ok
     }
 
+    // GET /api/cuentas/buscar?titular=Joseph
+    @GetMapping("/buscar")
+    public ResponseEntity<List<CuentaResponseDTO>> buscarPorTitular(
+            @RequestParam String titular) {
+        return ResponseEntity.ok(service.buscarPorTitular(titular));
+    }
+
+    // GET /api/cuentas/saldo?min=1000
+    @GetMapping("/saldo")
+    public ResponseEntity<List<CuentaResponseDTO>> buscarPorSaldo(
+            @RequestParam Double min) {
+        return ResponseEntity.ok(service.buscarPorSaldoMayorA(min));
+    }
+
+    // GET /api/cuentas/nombre?texto=jos
+    @GetMapping("/nombre")
+    public ResponseEntity<List<CuentaResponseDTO>> buscarPorNombre(
+            @RequestParam String texto) {
+        return ResponseEntity.ok(service.buscarPorNombre(texto));
+    }
+
     @PostMapping
     public ResponseEntity<CuentaResponseDTO> crear(@Valid @RequestBody CuentaRequestDTO request){
         return ResponseEntity.status(HttpStatus.CREATED).body(service.crear(request)); // 201 created
