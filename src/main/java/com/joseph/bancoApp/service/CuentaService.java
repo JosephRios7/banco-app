@@ -1,5 +1,7 @@
 package com.joseph.bancoApp.service;
 
+import com.joseph.bancoApp.dto.CuentaRequestDTO;
+import com.joseph.bancoApp.dto.CuentaResponseDTO;
 import com.joseph.bancoApp.exception.RecursoNoEncontradoException;
 import com.joseph.bancoApp.model.Cuenta;
 import com.joseph.bancoApp.repository.CuentaRepository;
@@ -16,22 +18,39 @@ public class CuentaService {
         this.repo = repo;
     }
 
-    public List<Cuenta> listarTodas(){
-        return repo.findAll();
+    //Convierte Entidad en ResponseDTO
+    private CuentaResponseDTO toDTO(Cuenta cuenta){
+        CuentaResponseDTO dto = new CuentaResponseDTO();
+        dto.setId(cuenta.getId());
+        dto.setSaldo(cuenta.getSaldo());
+        dto.setTitular(cuenta.getTitular());
+        return dto;
     }
 
-    public Cuenta crear(Cuenta cuenta){
-        return repo.save(cuenta);
+    public List<CuentaResponseDTO> listarTodas(){
+        return repo.findAll().stream()
+                .map(this::toDTO)
+                .toList();
     }
 
-    public Cuenta actualizar(Long id, Cuenta datos){
+    public CuentaResponseDTO crear(CuentaRequestDTO request){
+        Cuenta cuenta = new Cuenta();
+        cuenta.setTitular(request.getTitular());
+        cuenta.setSaldo(request.getSaldo());
+        return toDTO(repo.save(cuenta));
+    }
+
+    public CuentaResponseDTO actualizar(Long id, CuentaRequestDTO request){
         Cuenta cuenta = repo.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("Cuenta con id " + id + " no encontrada"));
-        cuenta.setTitular(datos.getTitular());
-        cuenta.setSaldo(datos.getSaldo());
-        return repo.save(cuenta);
+        cuenta.setTitular(request.getTitular());
+        cuenta.setSaldo(request.getSaldo());
+        return toDTO(repo.save(cuenta));
     }
 
     public void eliminar(Long id){
+        if (!repo.existsById(id)){
+            throw new RecursoNoEncontradoException("Cuenta con id " + id + " no encontrada");
+        }
         repo.deleteById(id);
     }
 }

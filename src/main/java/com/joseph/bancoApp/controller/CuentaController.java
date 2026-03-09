@@ -1,9 +1,12 @@
 package com.joseph.bancoApp.controller;
 
 
-import com.joseph.bancoApp.model.Cuenta;
+import com.joseph.bancoApp.dto.CuentaRequestDTO;
+import com.joseph.bancoApp.dto.CuentaResponseDTO;
 import com.joseph.bancoApp.service.CuentaService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,23 +20,26 @@ public class CuentaController {
     }
 
     @GetMapping
-    public List<Cuenta> listar(){
-        return service.listarTodas();
+    public ResponseEntity<List<CuentaResponseDTO>> listar(){
+        return ResponseEntity.ok(service.listarTodas()); // 200 ok
     }
 
     @PostMapping
-    public Cuenta crear(@Valid @RequestBody Cuenta cuenta){
-        return service.crear(cuenta);
+    public ResponseEntity<CuentaResponseDTO> crear(@Valid @RequestBody CuentaRequestDTO request){
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.crear(request)); // 201 created
     }
 
     @PutMapping("/{id}")
-    public Cuenta actualizar(@PathVariable Long id,@Valid @RequestBody Cuenta datos){
-        return service.actualizar(id,datos);
+    public ResponseEntity<CuentaResponseDTO> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody CuentaRequestDTO request){
+        return ResponseEntity.ok(service.actualizar(id,request));
     }
 
     @DeleteMapping("/{id}")
-    public void eliminar(@PathVariable Long id){
+    public ResponseEntity<Void> eliminar(@PathVariable Long id){
         service.eliminar(id);
+        return ResponseEntity.noContent().build(); // 204 no content
     }
 
 }
