@@ -5,6 +5,8 @@ import com.joseph.bancoApp.dto.CuentaResponseDTO;
 import com.joseph.bancoApp.exception.RecursoNoEncontradoException;
 import com.joseph.bancoApp.model.Cuenta;
 import com.joseph.bancoApp.repository.CuentaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,6 +18,10 @@ public class CuentaService {
 
     public CuentaService(CuentaRepository repo){
         this.repo = repo;
+    }
+
+    public Page<CuentaResponseDTO> listarPaginado(Pageable pageable){
+        return repo.findAll(pageable).map(this::toDTO);
     }
 
     //Convierte Entidad en ResponseDTO

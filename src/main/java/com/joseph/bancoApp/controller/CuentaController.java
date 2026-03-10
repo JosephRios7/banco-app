@@ -5,6 +5,8 @@ import com.joseph.bancoApp.dto.CuentaRequestDTO;
 import com.joseph.bancoApp.dto.CuentaResponseDTO;
 import com.joseph.bancoApp.service.CuentaService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +24,11 @@ public class CuentaController {
     @GetMapping
     public ResponseEntity<List<CuentaResponseDTO>> listar(){
         return ResponseEntity.ok(service.listarTodas()); // 200 ok
+    }
+    // GET /api/cuentas/paginado?page=0&size=2&sort=titular,asc
+    @GetMapping("/paginado")
+    public ResponseEntity<Page<CuentaResponseDTO>> listarPaginado(Pageable pageable){
+        return ResponseEntity.ok(service.listarPaginado(pageable)); // 200 ok
     }
 
     // GET /api/cuentas/buscar?titular=Joseph
